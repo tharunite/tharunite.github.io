@@ -330,7 +330,7 @@ section { padding: 2.8rem 0 3.2rem; border-top: 1px solid var(--line); }
   .wrap { width: calc(100% - 2.4rem); }
   .bar-inner { height: 58px; }
   .nav { gap: 1rem; font-size: 13px; }
-  .nav a[href="#about"], .nav a[href="#work"] { display: none; }
+  .nav a[href="#about"] { display: none; }
   h1 { font-size: 2.9rem; }
   .intro { font-size: 1rem; }
   .sec { font-size: 1.6rem; }
