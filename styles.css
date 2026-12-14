@@ -188,7 +188,7 @@ section { padding: 2.8rem 0 3.2rem; border-top: 1px solid var(--line); }
 
 .fact {
   display: grid;
-  grid-template-columns: 9.5rem 1fr;
+  grid-template-columns: 11rem 1fr;
   gap: 0.4rem 1.4rem;
   padding: 1.05rem 0;
   border-top: 1px solid var(--line);
@@ -211,6 +211,14 @@ section { padding: 2.8rem 0 3.2rem; border-top: 1px solid var(--line); }
   color: var(--body);
   max-width: 48ch;
 }
+
+.certlist {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.certlist li { padding: 0.1rem 0; }
 
 #contact .body { margin-bottom: 1.4rem; }
 
