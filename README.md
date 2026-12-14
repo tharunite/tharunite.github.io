@@ -33,8 +33,6 @@ Open `data/projects.json` and add one object to the `projects` array. Order in t
 - `line` is one sentence. If it needs two, the sentence is doing too much.
 - `stack` is a short comma list.
 
-Then delete the matching name from the "Three more in the pipeline" line in `index.html` once that repo is public.
-
 ## Preview locally
 
 ```bash

@@ -49,6 +49,27 @@
       "number": "7.1% word error rate on clean speech",
       "stack": "faster-whisper",
       "repo": "https://github.com/tharunite/speech-to-text-pipeline"
+    },
+    {
+      "name": "Transformer from scratch",
+      "line": "A character-level transformer in plain PyTorch, attention and training loop by hand.",
+      "number": "816,000 parameters, validation loss 2.132 after 800 steps",
+      "stack": "PyTorch",
+      "repo": "https://github.com/tharunite/transformer-from-scratch"
+    },
+    {
+      "name": "RAG with retrieval eval",
+      "line": "Retrieval-augmented QA over 69 Wikipedia articles, scored on 50 hand-written questions.",
+      "number": "0.760 recall@1 with reranking, against 0.680 for BM25",
+      "stack": "Python, BM25, ONNX Runtime",
+      "repo": "https://github.com/tharunite/rag-retrieval-eval"
+    },
+    {
+      "name": "Serving benchmark",
+      "line": "One MNIST model served four ways, to separate HTTP stack cost from inference cost.",
+      "number": "3,280 req/s on stdlib against 1,325 on Flask",
+      "stack": "Python, Flask, ONNX Runtime",
+      "repo": "https://github.com/tharunite/serving-benchmark"
     }
   ]
 }
