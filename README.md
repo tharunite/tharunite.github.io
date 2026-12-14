@@ -8,52 +8,43 @@ Hand-written HTML, CSS and JavaScript. No framework, no build step, no tracker.
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | The page. Sections: hero, work, method, now, footer. |
-| `styles.css` | All styling. One file, no preprocessor. |
-| `app.js` | Project rendering, filters, reveal on scroll, the loss-surface canvas, the clock. |
+| `index.html` | The page: hero, work, now, footer. |
+| `styles.css` | All styling. |
+| `app.js` | Renders the work list, fades cards in on scroll. |
 | `data/projects.json` | The only place project content lives. |
-| `fonts/` | Instrument Serif, Inter and JetBrains Mono, latin subsets, self-hosted. |
+| `fonts/` | Instrument Serif and Inter, latin subset, self-hosted. |
 | `assets/og.png` | Link preview image. |
 
 ## Adding a project
 
-Open `data/projects.json` and add one object to the `projects` array. The card order, the numbering, the filter chips and the hero count all follow from the array, so one entry is all it takes.
+Open `data/projects.json` and add one object to the `projects` array. Order in the file is order on the page.
 
 ```json
 {
-  "id": "serving-benchmark",
   "name": "Serving benchmark",
-  "category": "Systems",
-  "what": "One or two sentences on what it is and how it is built.",
-  "result": {
-    "value": "1,240 req/s",
-    "label": "what that number measures",
-    "detail": "One or two sentences with the comparison or the caveat."
-  },
-  "spark": { "unit": "req/s", "labels": ["a", "b"], "values": [1240, 980], "highlight": 0 },
-  "stack": ["Python", "FastAPI"],
+  "line": "One sentence on what it is.",
+  "number": "3,280 req/s at p50 0.30 ms",
+  "stack": "Python, ONNX Runtime",
   "repo": "https://github.com/tharunite/serving-benchmark"
 }
 ```
 
-Rules of the house:
+- `number` is a measured value copied from that repo's README or run log. Never an estimate.
+- `line` is one sentence. If it needs two, the sentence is doing too much.
+- `stack` is a short comma list.
 
-- `result.value` is a real measured number copied from that repo's README or run log. Never an estimate.
-- `result.detail` says what it is compared against, including when the comparison is unflattering.
-- `spark` is optional. `values` are the numbers behind a chart in that repo, `highlight` is the index to draw in the accent colour.
-- `category` groups the filter chips. A new category becomes a new chip on its own.
+Then delete the matching name from the "Three more in the pipeline" line in `index.html` once that repo is public.
 
 ## Preview locally
 
 ```bash
 python3 -m http.server 8000
-# then open http://localhost:8000
+# open http://localhost:8000
 ```
 
-The project list is fetched at runtime, so open the page over HTTP rather than as a `file://` path.
+The work list is fetched at runtime, so open the page over HTTP rather than as a `file://` path.
 
 ## Notes
 
-- Fonts are self-hosted woff2, latin subsets, all SIL Open Font License.
-- Motion is CSS transitions plus one canvas. Everything respects `prefers-reduced-motion`.
+- Fonts are self-hosted woff2, latin subset, SIL Open Font License.
 - No analytics, no cookies, no external requests at runtime.

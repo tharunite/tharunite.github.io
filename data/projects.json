@@ -2,244 +2,52 @@
   "updated": "2026-12-14",
   "projects": [
     {
-      "id": "tool-using-agent",
       "name": "Tool-using agent",
-      "category": "Agents",
-      "what": "A loop that takes a goal in plain English, picks a tool, reads the result and either picks another tool or answers. Four tools (calculator, file reader, directory lister, HTTP fetcher) and a deterministic planner written by hand, with an LLM planner kept swappable behind the same interface.",
-      "result": {
-        "value": "13/13",
-        "label": "tasks passed end to end",
-        "detail": "19 tool calls, 3.0 s of wall clock, expected answers derived by hand from the fixtures. A held-out set written after the planner was frozen scored 5/6, and the README keeps the failure and why it happened."
-      },
-      "spark": {
-        "unit": "pass rate",
-        "labels": [
-          "suite",
-          "held-out"
-        ],
-        "values": [
-          1.0,
-          0.833
-        ],
-        "highlight": 0
-      },
-      "stack": [
-        "Python",
-        "planner loop",
-        "tool schemas",
-        "Ollama"
-      ],
+      "line": "An agent loop that picks a tool, reads the result and replans.",
+      "number": "13/13 tasks passed",
+      "stack": "Python",
       "repo": "https://github.com/tharunite/tool-using-agent"
     },
     {
-      "id": "movie-recommender",
       "name": "Movie recommender",
-      "category": "Models",
-      "what": "Collaborative filtering on MovieLens 100K: a popularity baseline, item-item kNN and implicit ALS written in NumPy, scored on the newest 20% of each user's ratings with recall@k and NDCG@k.",
-      "result": {
-        "value": "0.1442",
-        "label": "recall@10 from ALS, twice the popularity baseline",
-        "detail": "Popularity gets 0.0722 with no personalisation at all. A paired bootstrap over users puts P(ALS <= popularity) under 0.0005. ALS over kNN is real but small, and the README says so instead of rounding it up."
-      },
-      "spark": {
-        "unit": "recall@10",
-        "labels": [
-          "random",
-          "popularity",
-          "item-kNN",
-          "ALS"
-        ],
-        "values": [
-          0.0081,
-          0.0722,
-          0.1318,
-          0.1442
-        ],
-        "highlight": 3
-      },
-      "stack": [
-        "Python",
-        "NumPy",
-        "MovieLens 100K"
-      ],
+      "line": "Collaborative filtering on MovieLens 100K, scored on held-out ratings.",
+      "number": "0.1442 recall@10, twice the popularity baseline",
+      "stack": "Python, NumPy",
       "repo": "https://github.com/tharunite/movie-recommender"
     },
     {
-      "id": "digits-inference-api",
       "name": "Served digit classifier",
-      "category": "Systems",
-      "what": "A trained classifier behind FastAPI: a Pydantic request and response contract, validation before the handler, a health endpoint, a Dockerfile and compose file that start it in one command, and a closed-loop load test.",
-      "result": {
-        "value": "336 req/s",
-        "label": "at one client, p50 2.88 ms",
-        "detail": "Model inference is 0.56 ms of that. Batches of 32 reach 7,178 images/s. At 32 clients p99 climbs to 637 ms while inference stays flat, because on one core extra clients only queue."
-      },
-      "spark": {
-        "unit": "req/s",
-        "labels": [
-          "1 client",
-          "8 clients",
-          "32 clients",
-          "batch 32"
-        ],
-        "values": [
-          335.6,
-          304.4,
-          223.9,
-          224.3
-        ],
-        "highlight": 0
-      },
-      "stack": [
-        "Python",
-        "FastAPI",
-        "Pydantic",
-        "Docker"
-      ],
+      "line": "A trained classifier behind FastAPI, in Docker, with a load test.",
+      "number": "336 req/s at p50 2.88 ms",
+      "stack": "FastAPI, Docker",
       "repo": "https://github.com/tharunite/digits-inference-api"
     },
     {
-      "id": "vector-search-from-scratch",
       "name": "Vector search from scratch",
-      "category": "Retrieval",
-      "what": "Cosine similarity, an exact baseline, and IVF and HNSW written in plain NumPy over 20,233 SQuAD passages embedded with a real 32M-parameter model. No FAISS, no hnswlib, no vector database.",
-      "result": {
-        "value": "14x faster",
-        "label": "than exact search at 0.810 recall@10",
-        "detail": "IVF with nlist=1024 and nprobe=8 scores 190 vectors per query in 0.20 ms, against 20,233 in 2.82 ms for exact. HNSW reaches 0.988 recall at 1.7x, and the tradeoff curve is plotted in the repo."
-      },
-      "spark": {
-        "unit": "median ms",
-        "labels": [
-          "exact",
-          "IVF 8",
-          "IVF 16",
-          "IVF 64",
-          "HNSW 32",
-          "HNSW 96"
-        ],
-        "values": [
-          2.82,
-          0.2,
-          0.52,
-          0.67,
-          0.71,
-          1.64
-        ],
-        "highlight": 1
-      },
-      "stack": [
-        "Python",
-        "NumPy",
-        "potion-base-32M",
-        "SQuAD"
-      ],
+      "line": "IVF and HNSW written in NumPy over 20,233 passages.",
+      "number": "14x faster than exact search at 0.810 recall",
+      "stack": "Python, NumPy",
       "repo": "https://github.com/tharunite/vector-search-from-scratch"
     },
     {
-      "id": "toxic-tweet-classifier",
       "name": "Tweet moderation classifier",
-      "category": "Models",
-      "what": "A fine-tuned transformer and four linear baselines on 24,783 tweets with a 13.4:1 class imbalance, scored by one harness built to show where each model fails rather than only how often it is right.",
-      "result": {
-        "value": "0.7523",
-        "label": "macro-F1 from TF-IDF plus a linear SVM",
-        "detail": "A majority-class guess already scores 0.7747 accuracy, so accuracy is not the story. The unweighted transformer reaches 89.9% accuracy while catching 5% of hate speech; the balanced SVM gives up 0.3 points to catch 41%."
-      },
-      "spark": {
-        "unit": "macro-F1",
-        "labels": [
-          "majority",
-          "TF-IDF",
-          "TF-IDF bal",
-          "SVM bal",
-          "bert-tiny",
-          "tiny bal",
-          "tiny lr"
-        ],
-        "values": [
-          0.291,
-          0.6973,
-          0.7448,
-          0.7523,
-          0.63,
-          0.6851,
-          0.7253
-        ],
-        "highlight": 3
-      },
-      "stack": [
-        "Python",
-        "scikit-learn",
-        "transformers",
-        "bootstrap CIs"
-      ],
+      "line": "Seven models on 24,783 tweets with a 13.4:1 imbalance.",
+      "number": "0.7523 macro-F1, where a majority guess scores 0.2910",
+      "stack": "scikit-learn, transformers",
       "repo": "https://github.com/tharunite/toxic-tweet-classifier"
     },
     {
-      "id": "data-pipeline-dashboard",
       "name": "NYC 311 pipeline",
-      "category": "Data",
-      "what": "Every noise complaint filed with New York City's 311 line in 2025: fetched page by page from the open-data API, validated row by row, loaded into SQLite, charted, and written up as a finding.",
-      "result": {
-        "value": "833,020",
-        "label": "records fetched, matching the source's own count",
-        "detail": "64 rows quarantined (0.008%) with the reason and the raw row kept. Median time to close is 1.21 h, but helicopter noise has a median of 328 days and about half of those records never close at all."
-      },
-      "stack": [
-        "Python",
-        "Socrata API",
-        "SQLite",
-        "matplotlib"
-      ],
-      "repo": "https://github.com/tharunite/data-pipeline-dashboard",
-      "spark": {
-        "unit": "median hours to close",
-        "labels": [
-          "worship",
-          "residential",
-          "noise",
-          "helicopter"
-        ],
-        "values": [
-          0.32,
-          1.2,
-          66.8,
-          7890
-        ],
-        "highlight": 3
-      }
+      "line": "Every 2025 noise complaint: fetch, validate, SQLite, charts.",
+      "number": "833,020 rows validated, 64 quarantined",
+      "stack": "Python, SQLite",
+      "repo": "https://github.com/tharunite/data-pipeline-dashboard"
     },
     {
-      "id": "speech-to-text-pipeline",
       "name": "Speech to text pipeline",
-      "category": "Speech",
-      "what": "Whisper on CPU with word-level timings, subtitle files, silence-aware chunking for long recordings, and a word error rate measured on clips that were actually run. No paid API, no GPU.",
-      "result": {
-        "value": "7.1%",
-        "label": "word error rate on clean read speech",
-        "detail": "Meeting audio with overlapping speech and far-field mics scores 28.5%. White noise at 10 dB SNR pushes those to 13.8% and 63.6%. The README reports all of it, and says the chunking costs about a point."
-      },
-      "spark": {
-        "unit": "WER %",
-        "labels": [
-          "clean",
-          "10 dB noise",
-          "telephone"
-        ],
-        "values": [
-          7.1,
-          13.8,
-          9.5
-        ],
-        "highlight": 0
-      },
-      "stack": [
-        "Python",
-        "faster-whisper",
-        "CTranslate2 int8",
-        "ffmpeg"
-      ],
+      "line": "Whisper on CPU with word timings and silence-aware chunking.",
+      "number": "7.1% word error rate on clean speech",
+      "stack": "faster-whisper",
       "repo": "https://github.com/tharunite/speech-to-text-pipeline"
     }
   ]
