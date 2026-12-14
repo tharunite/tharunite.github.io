@@ -209,13 +209,14 @@ section { padding: 2.8rem 0 3.2rem; border-top: 1px solid var(--line); }
   font-size: 0.98rem;
   line-height: 1.65;
   color: var(--body);
-  max-width: 48ch;
+  max-width: 54ch;
 }
 
 .certlist {
   margin: 0;
   padding: 0;
   list-style: none;
+  font-size: 0.94rem;
 }
 
 .certlist li { padding: 0.1rem 0; }
