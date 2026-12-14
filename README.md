@@ -1,17 +1,16 @@
 # tharunite.github.io
 
-A one-page build log. Two files and a fonts folder, no framework, no build step:
+A one-page build log. Two files, no framework, no build step:
 
     index.html
-    styles.css
-    fonts/            Instrument Serif + Inter, both open licence (OFL)
+    styles.css        layout, colours, and the two typefaces embedded as data URIs
 
 Open `index.html` in a browser to see it.
 
 ## Publishing on GitHub Pages
 
 1. Create a **public** repo named exactly `tharunite.github.io`.
-2. Put `index.html`, `styles.css` and the `fonts` folder in the root of the repo. Keep the fonts folder next to the two files, not inside another folder.
+2. Put `index.html` and `styles.css` in the root of the repo.
 3. Settings, then Pages. Under "Build and deployment", set Source to **Deploy from a branch**, branch `main`, folder `/ (root)`. Save.
 4. Wait a minute or two. The site is live at `https://tharunite.github.io`.
 
@@ -39,7 +38,7 @@ Keep the `datetime` attribute as `YYYY-MM-DD`. The first entry in the list also 
 - `#built`: one `<article class="item">` per project. Copy a block to add another.
 - `#thinking`: the numbered principles.
 - `#code`: the GitHub repo list.
-- Colours and type are at the top of `styles.css` under `:root`.
+- Colours and type are at the top of `styles.css` under `:root`. The long `@font-face` blocks at the very top are the typefaces themselves, encoded; leave them alone and edit below them.
 
 ## Local preview
 
