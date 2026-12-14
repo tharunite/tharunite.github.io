@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tharun Kumar · machine learning, built by hand</title>
+<meta name="description" content="Tharun Kumar (Tk) is an IIT Madras BS student building machine learning from the ground up: a neural network in plain NumPy, a reverse-mode autograd engine, and a public log of the work.">
+<meta name="theme-color" content="#0b0b0c">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Tharun Kumar · machine learning, built by hand">
+<meta property="og:description" content="IIT Madras BS student building machine learning from the ground up. NumPy from scratch, my own autograd engine, and a log of the work.">
+<meta name="twitter:card" content="summary">
+<link rel="preload" href="fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0b0c'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='19' fill='%23ece9e4' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="wrap bar-inner">
+    <a class="mark" href="#top">Tharun Kumar</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#now">Now</a>
+      <a href="#log">Log</a>
+      <a href="#built">Built</a>
+      <a class="site" href="https://github.com/tharunite">GitHub</a>
+      <a class="site" href="https://www.linkedin.com/in/tharunite">LinkedIn</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" id="top">
+    <p class="eyebrow">IIT Madras · BS program</p>
+    <h1>I write the gradient before I call <code>backward()</code>.</h1>
+    <p class="intro">I'm Tharun, 20. I'm learning machine learning the slow way: write it from scratch, break it, then use the library once I know what's happening underneath. This page is the record, not a pitch.</p>
+    <dl class="strip">
+      <div><dt>Currently</dt><dd>Géron Part II, neural nets</dd></div>
+      <div><dt>Target</dt><dd>February 2027</dd></div>
+      <div><dt>Started</dt><dd>November 2026</dd></div>
+    </dl>
+  </section>
+
+  <section class="sec" id="now">
+    <h2 class="sec-head"><span class="num">01</span> Now</h2>
+    <div class="card">
+      <p class="eyebrow">In progress</p>
+      <h3 class="card-title">Géron, Part II, in book order</h3>
+      <p>Neural networks and training first, then vision, sequences, transformers, LLM engineering and reinforcement learning. One build per chapter, so a chapter isn't finished until there's code I can run at the end of it.</p>
+      <ul class="stats">
+        <li><b>10–19</b><span>chapters</span></li>
+        <li><b>1 / day</b><span>LeetCode problem</span></li>
+        <li><b>Feb 2027</b><span>first pass done</span></li>
+      </ul>
+      <p class="card-foot">The plan ends with a deployed study copilot, built on the material I've covered.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="log">
+    <h2 class="sec-head"><span class="num">02</span> Log</h2>
+    <p class="sec-note">The honest part. Dated when it happened, newest first.</p>
+
+    <!-- To add an entry: copy one <li class="entry"> block, put it at the top of the list,
+         and change the date, the title and the text. Keep the datetime as YYYY-MM. -->
+    <ol class="log">
+      <li class="entry lead">
+        <p class="when"><time datetime="2026-12">Dec 2026</time> <span class="tag">current</span></p>
+        <div class="what">
+          <h3>Restarted on the book</h3>
+          <p>Cleared the earlier plan and started again on Géron Part II, chapters 10 to 19, in the order the book has them. Neural networks and training now, rebuilding in PyTorch what I first wrote by hand.</p>
+        </div>
+      </li>
+      <li class="entry">
+        <p class="when"><time datetime="2026-11-30">30 Nov 2026</time></p>
+        <div class="what">
+          <h3>The autograd engine runs</h3>
+          <p>Reverse-mode differentiation over a scalar computation graph, built from scratch. A small MLP trains on it and the loss falls, which is the only proof that matters.</p>
+        </div>
+      </li>
+      <li class="entry">
+        <p class="when"><time datetime="2026">2026</time></p>
+        <div class="what">
+          <h3>MNIST, in NumPy only</h3>
+          <p>A fully connected network and its training loop with no framework in it. Every gradient computed by hand.</p>
+        </div>
+      </li>
+      <li class="entry">
+        <p class="when"><time datetime="2026-11">Nov 2026</time></p>
+        <div class="what">
+          <h3>Started the plan</h3>
+          <p>Fundamentals in Python first, then deep learning, then LLMs and reinforcement learning. One build per topic, nothing skipped to get to the interesting part.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="sec" id="built">
+    <h2 class="sec-head"><span class="num">03</span> Built</h2>
+    <p class="sec-note">Three things so far, and what each one was for.</p>
+
+    <article class="item">
+      <p class="label">NumPy only <span>·</span> 2026</p>
+      <h3>A neural network from scratch</h3>
+      <p>A fully connected network and its training loop written in plain NumPy, no PyTorch or TensorFlow anywhere, to classify handwritten digits from MNIST. The forward pass, the backpropagation and the weight update are all spelled out. The point was to see every gradient instead of trusting a call to <code>backward()</code>.</p>
+      <p class="meta">Python · NumPy · MNIST</p>
+    </article>
+
+    <article class="item">
+      <p class="label">Autograd <span>·</span> Nov 2026</p>
+      <h3>A reverse-mode autograd engine</h3>
+      <p>A scalar value that records the operations applied to it, then walks the graph backwards to compute gradients, built the way Karpathy's micrograd is. A small MLP trains on top of it, which is the only test that counts: if the engine is wrong, the loss doesn't move.</p>
+      <p class="meta">Python · NumPy</p>
+    </article>
+
+    <article class="item">
+      <p class="label">Benchmark <span>·</span> 2026</p>
+      <h3>Three classifiers on Wine</h3>
+      <p>Three classifiers on the UCI Wine dataset, scored on macro F1 across repeated runs with error bars. One train and test split can make any model look good, so the comparison has to survive a few of them.</p>
+      <p class="meta">Python · scikit-learn</p>
+    </article>
+  </section>
+
+  <section class="sec" id="thinking">
+    <h2 class="sec-head"><span class="num">04</span> How I work</h2>
+    <ol class="principles">
+      <li><p><b>Implement it before I import it.</b> A layer I've written is a layer I can debug. The library comes after, and it's quicker to use because I know what it's doing underneath.</p></li>
+      <li><p><b>A chapter ends in code.</b> Reading without building is note-taking. If there's nothing to run at the end of a chapter, the chapter didn't happen.</p></li>
+      <li><p><b>One problem a day, no repeats.</b> LeetCode, picked by pattern rather than at random, so the practice compounds instead of circling what I already know.</p></li>
+      <li><p><b>Compare across runs.</b> A single split can flatter any model. Error bars first, then a conclusion.</p></li>
+    </ol>
+  </section>
+
+  <section class="sec" id="code">
+    <h2 class="sec-head"><span class="num">05</span> Elsewhere</h2>
+    <p class="sec-note">The from-scratch work isn't pushed to GitHub yet. When it is, it goes here.</p>
+    <ul class="repos">
+      <li>
+        <a href="https://github.com/tharunite/DSA">
+          <span class="repo-name">DSA <svg class="arrow" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3.2 8.8 8.8 3.2M4.6 3.2h4.2v4.2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="repo-desc">LeetCode solutions, mostly Python, a few in JavaScript, with folders for the patterns worth slowing down on: stacks, queues, linked lists, sorting.</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://github.com/tharunite/WebAppDevelopment">
+          <span class="repo-name">WebAppDevelopment <svg class="arrow" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3.2 8.8 8.8 3.2M4.6 3.2h4.2v4.2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="repo-desc">HTML and JavaScript practice, including a hospital management system built while learning the front end.</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://github.com/tharunite/Blockchain-Development-Portfolio">
+          <span class="repo-name">Blockchain-Development-Portfolio <svg class="arrow" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3.2 8.8 8.8 3.2M4.6 3.2h4.2v4.2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="repo-desc">Solidity contracts and Python exercises from a blockchain learning track, kept as a record of what I worked through.</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <footer>
+    <div class="foot-row">
+      <p>Tharun Kumar · 2026</p>
+      <p><a href="https://github.com/tharunite">GitHub</a> <span class="dot">·</span> <a href="https://www.linkedin.com/in/tharunite">LinkedIn</a></p>
+    </div>
+    <p class="colophon">Hand-written HTML and CSS, no framework. Set in Instrument Serif and Inter.</p>
+  </footer>
+
+</main>
+</body>
+</html>
