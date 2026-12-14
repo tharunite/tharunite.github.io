@@ -178,6 +178,42 @@ section { padding: 2.8rem 0 3.2rem; border-top: 1px solid var(--line); }
   max-width: 52ch;
 }
 
+/* ---------- about / tools facts ---------- */
+
+.facts {
+  margin: 0;
+  display: grid;
+  gap: 0;
+}
+
+.fact {
+  display: grid;
+  grid-template-columns: 9.5rem 1fr;
+  gap: 0.4rem 1.4rem;
+  padding: 1.05rem 0;
+  border-top: 1px solid var(--line);
+}
+.fact:first-child { border-top: 0; padding-top: 0; }
+.fact:last-child { padding-bottom: 0; }
+
+.fact dt {
+  font-size: 11.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding-top: 0.28rem;
+}
+
+.fact dd {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: var(--body);
+  max-width: 48ch;
+}
+
+#contact .body { margin-bottom: 1.4rem; }
+
 /* ---------- work cards ---------- */
 
 .cards { display: grid; gap: 0.75rem; }
@@ -294,10 +330,13 @@ section { padding: 2.8rem 0 3.2rem; border-top: 1px solid var(--line); }
   .wrap { width: calc(100% - 2.4rem); }
   .bar-inner { height: 58px; }
   .nav { gap: 1rem; font-size: 13px; }
-  .nav a[href="#work"] { display: none; }
+  .nav a[href="#about"], .nav a[href="#work"] { display: none; }
   h1 { font-size: 2.9rem; }
   .intro { font-size: 1rem; }
   .sec { font-size: 1.6rem; }
+  .fact { grid-template-columns: 1fr; gap: 0.25rem; padding: 0.95rem 0; }
+  .fact dt { padding-top: 0; }
+  .fact dd { max-width: none; }
   .card { padding: 1.15rem 1.2rem 1.05rem; }
   .card-title { font-size: 1.28rem; }
   .card-meta { gap: 0.35rem 1rem; }
