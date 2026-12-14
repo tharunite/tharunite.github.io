@@ -8,7 +8,7 @@ Hand-written HTML, CSS and JavaScript. No framework, no build step, no tracker.
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | The page: hero, work, now, footer. |
+| `index.html` | The page: hero, about, work, tools, contact, footer. |
 | `styles.css` | All styling. |
 | `app.js` | Renders the work list, fades cards in on scroll. |
 | `data/projects.json` | The only place project content lives. |
@@ -43,6 +43,10 @@ python3 -m http.server 8000
 ```
 
 The work list is fetched at runtime, so open the page over HTTP rather than as a `file://` path.
+
+## Editing the about and tools sections
+
+Those live in `index.html` as definition lists (`<dl class="facts">`). Each row is one `<div class="fact">` with a `<dt>` label and a `<dd>` sentence. Certifications, once there are any, go in the same shape as a new section.
 
 ## Notes
 
