@@ -2,32 +2,40 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>document.documentElement.className += ' js';</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tharun Kumar · machine learning, built by hand</title>
-<meta name="description" content="Tharun Kumar (Tk) is an IIT Madras BS student building machine learning from the ground up: a neural network in plain NumPy, a reverse-mode autograd engine, and a public log of the work.">
-<meta name="theme-color" content="#0b0b0c">
-<meta property="og:type" content="profile">
-<meta property="og:title" content="Tharun Kumar · machine learning, built by hand">
-<meta property="og:description" content="IIT Madras BS student building machine learning from the ground up. NumPy from scratch, my own autograd engine, and a log of the work.">
-<meta name="twitter:card" content="summary">
-<link rel="preload" href="fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<title>Tharun Kumar · machine learning, built and measured</title>
+<meta name="description" content="Tharun Kumar, 20, IIT Madras BS, Bengaluru. Machine learning written from scratch and measured: an agent loop, a recommender, a served model, a vector index, a classifier, an 833,020-row data pipeline and a speech pipeline, all public code with the numbers.">
+<meta name="author" content="Tharun Kumar">
+<link rel="canonical" href="https://tharunite.github.io/">
+<meta name="theme-color" content="#08090a">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tharunite.github.io/">
+<meta property="og:title" content="Tharun Kumar · machine learning, built and measured">
+<meta property="og:description" content="Public code with measured results. Every project ships with the number that says whether it works, including the ones where the simpler baseline won.">
+<meta property="og:image" content="https://tharunite.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tharunite.github.io/assets/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c9f24d'/%3E%3Cpath d='M9 11h14M16 11v12' stroke='%2308090a' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="styles.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0b0c'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='19' fill='%23ece9e4' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E">
 </head>
 <body>
-
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#work">Skip to work</a>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
 
 <header class="bar">
   <div class="wrap bar-inner">
-    <a class="mark" href="#top">Tharun Kumar</a>
+    <a class="mark" href="#top"><span class="mark-dot" aria-hidden="true"></span>Tharun Kumar</a>
     <nav class="nav" aria-label="Sections">
-      <a href="#now">Now</a>
-      <a href="#log">Log</a>
-      <a href="#built">Built</a>
-      <a class="site" href="https://github.com/tharunite">GitHub</a>
-      <a class="site" href="https://www.linkedin.com/in/tharunite">LinkedIn</a>
+      <a href="#work">Work</a>
+      <a href="#method" class="hide-sm">Method</a>
+      <a href="#now" class="hide-sm">Now</a>
+      <a href="https://github.com/tharunite" rel="me">GitHub <span aria-hidden="true">↗</span></a>
+      <a href="https://www.linkedin.com/in/tharunite" rel="me">LinkedIn <span aria-hidden="true">↗</span></a>
     </nav>
   </div>
 </header>
@@ -35,138 +43,155 @@
 <main id="main">
 
   <section class="hero" id="top">
-    <p class="eyebrow">IIT Madras · BS program</p>
-    <h1>I write the gradient before I call <code>backward()</code>.</h1>
-    <p class="intro">I'm Tharun, 20. I'm learning machine learning the slow way: write it from scratch, break it, then use the library once I know what's happening underneath. This page is the record, not a pitch.</p>
-    <dl class="strip">
-      <div><dt>Currently</dt><dd>Géron Part II, neural nets</dd></div>
-      <div><dt>Target</dt><dd>February 2027</dd></div>
-      <div><dt>Started</dt><dd>November 2026</dd></div>
-    </dl>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="live" aria-hidden="true"></span>Bengaluru, India · open to work</p>
+        <h1 class="display">I build the model,<br>the pipeline and<br><em>the benchmark.</em></h1>
+        <p class="lede">Tharun Kumar, 20. IIT Madras BS in data science. I learn machine learning by writing it from scratch, then measuring it. Every project below is public code with the number that says whether it works, including the ones where the simpler baseline won.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#work">See the work <span aria-hidden="true">↓</span></a>
+          <a class="btn ghost" href="https://github.com/tharunite">github.com/tharunite <span aria-hidden="true">↗</span></a>
+        </div>
+        <dl class="facts">
+          <div><dt>Public repos</dt><dd id="fact-count" data-count="0">0</dd></div>
+          <div><dt>Largest dataset</dt><dd>833,020 rows</dd></div>
+          <div><dt>Book part II</dt><dd>Feb 2027</dd></div>
+        </dl>
+      </div>
+
+      <figure class="hero-viz" aria-labelledby="viz-cap">
+        <div class="viz-stage">
+          <canvas id="loss-field" aria-hidden="true"></canvas>
+          <canvas id="loss-path" aria-hidden="true"></canvas>
+        </div>
+        <figcaption id="viz-cap">
+          <span class="mono-label">running live</span>
+          <span>Gradient descent on Himmelblau's function, f(x,y) = (x² + y − 11)² + (x + y² − 7)². It has four minima. The walk always finds one of them, not always the lowest.</span>
+          <span class="readout" id="readout">iter 0 · f = 0.00</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track" id="ticker"></div>
+  </div>
+
+  <section class="sec" id="work">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <p class="mono-label">01 / Work</p>
+        <h2 class="display-sm">Public repos, <em>each with a number</em></h2>
+        <p class="sec-note">Every card links to the code and to the README the figure came from. Benchmarks ran on one CPU core, on the dates in each repo's run log.</p>
+      </header>
+      <div class="filters" id="filters" role="group" aria-label="Filter projects by area"></div>
+      <p class="sr-only" id="filter-status" aria-live="polite"></p>
+      <div class="grid" id="projects"></div>
+      <noscript>
+        <ul class="fallback">
+          <li><a href="https://github.com/tharunite/tool-using-agent">Tool-using agent</a>: 13 of 13 tasks passed end to end</li>
+          <li><a href="https://github.com/tharunite/movie-recommender">Movie recommender</a>: recall@10 of 0.1442 against a 0.0722 popularity baseline</li>
+          <li><a href="https://github.com/tharunite/digits-inference-api">Served digit classifier</a>: 336 requests per second at one client, p50 2.88 ms</li>
+          <li><a href="https://github.com/tharunite/vector-search-from-scratch">Vector search from scratch</a>: 14x faster than exact search at 0.810 recall@10</li>
+          <li><a href="https://github.com/tharunite/toxic-tweet-classifier">Tweet moderation classifier</a>: macro-F1 0.7523 where a majority guess scores 0.2910</li>
+          <li><a href="https://github.com/tharunite/data-pipeline-dashboard">NYC 311 pipeline</a>: 833,020 records validated, 64 quarantined</li>
+          <li><a href="https://github.com/tharunite/speech-to-text-pipeline">Speech to text pipeline</a>: 7.1% word error rate on clean read speech</li>
+        </ul>
+      </noscript>
+    </div>
+  </section>
+
+  <section class="sec" id="method">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <p class="mono-label">02 / Method</p>
+        <h2 class="display-sm">Four rules <em>the numbers follow</em></h2>
+      </header>
+      <div class="rules">
+        <article class="rule" data-reveal>
+          <p class="n">01</p>
+          <div>
+            <h3>Baseline first, and make it a real one.</h3>
+            <p>Every model is scored next to something dumber: majority class, popularity, exact search. On the tweet classifier a majority-class guess already scores 77.5% accuracy, so the README leads with macro-F1 instead and says why.</p>
+            <a href="https://github.com/tharunite/toxic-tweet-classifier">toxic-tweet-classifier ↗</a>
+          </div>
+        </article>
+        <article class="rule" data-reveal>
+          <p class="n">02</p>
+          <div>
+            <h3>Split first, then bootstrap the difference.</h3>
+            <p>Test sets are fixed before tuning, and model-vs-model gaps get paired bootstrap intervals. When the interval covers zero I say the ranking is unresolved, as with the three Whisper sizes, rather than picking a winner from noise.</p>
+            <a href="https://github.com/tharunite/speech-to-text-pipeline">speech-to-text-pipeline ↗</a>
+          </div>
+        </article>
+        <article class="rule" data-reveal>
+          <p class="n">03</p>
+          <div>
+            <h3>Publish the number that looks bad.</h3>
+            <p>The unweighted transformer catches 5% of hate speech while scoring 89.9% accuracy. That row is in the table, in the README and in the chart, next to the balanced model that gives up 0.3 points of accuracy to catch 41%.</p>
+            <a href="https://github.com/tharunite/toxic-tweet-classifier">toxic-tweet-classifier ↗</a>
+          </div>
+        </article>
+        <article class="rule" data-reveal>
+          <p class="n">04</p>
+          <div>
+            <h3>Measure the boring part.</h3>
+            <p>p99 latency, quarantine counts, chunk boundaries. The most useful result in the load test is that throughput falls as clients increase on one core, which the p99 going from 4.7 ms to 637 ms made obvious while inference stayed at 0.56 ms.</p>
+            <a href="https://github.com/tharunite/digits-inference-api">digits-inference-api ↗</a>
+          </div>
+        </article>
+      </div>
+    </div>
   </section>
 
   <section class="sec" id="now">
-    <h2 class="sec-head"><span class="num">01</span> Now</h2>
-    <div class="card">
-      <p class="eyebrow">In progress</p>
-      <h3 class="card-title">Géron, Part II, in book order</h3>
-      <p>Neural networks and training first, then vision, sequences, transformers, LLM engineering and reinforcement learning. One build per chapter, so a chapter isn't finished until there's code I can run at the end of it.</p>
-      <ul class="stats">
-        <li><b>10–19</b><span>chapters</span></li>
-        <li><b>1 / day</b><span>LeetCode problem</span></li>
-        <li><b>Feb 2027</b><span>first pass done</span></li>
-      </ul>
-      <p class="card-foot">The plan ends with a deployed study copilot, built on the material I've covered.</p>
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <p class="mono-label">03 / Now</p>
+        <h2 class="display-sm">What I'm on <em>this month</em></h2>
+      </header>
+      <div class="now-grid">
+        <article class="now-card" data-reveal>
+          <p class="mono-label">In progress</p>
+          <h3>Géron, part II, in book order</h3>
+          <p>Chapters 10 to 19: neural networks and training, then vision, sequences, transformers, LLM engineering and reinforcement learning. A chapter isn't finished until there's code I can run at the end of it. One LeetCode problem a day alongside.</p>
+          <ul class="now-facts">
+            <li><b>10–19</b><span>chapters</span></li>
+            <li><b>1 / day</b><span>problem</span></li>
+            <li><b>Feb 2027</b><span>first pass</span></li>
+          </ul>
+        </article>
+        <article class="now-card" data-reveal>
+          <p class="mono-label">Education</p>
+          <h3>IIT Madras, BS in data science</h3>
+          <p>Studied alongside everything on this page. This semester ran machine learning basics into deep learning and reinforcement learning, and it finishes at the end of December.</p>
+          <ul class="now-facts">
+            <li><b>IIT Madras</b><span>BS, data science</span></li>
+            <li><b>Dec 2026</b><span>semester ends</span></li>
+          </ul>
+        </article>
+      </div>
     </div>
   </section>
-
-  <section class="sec" id="log">
-    <h2 class="sec-head"><span class="num">02</span> Log</h2>
-    <p class="sec-note">The honest part. Dated when it happened, newest first.</p>
-
-    <!-- To add an entry: copy one <li class="entry"> block, put it at the top of the list,
-         and change the date, the title and the text. Keep the datetime as YYYY-MM. -->
-    <ol class="log">
-      <li class="entry lead">
-        <p class="when"><time datetime="2026-12">Dec 2026</time> <span class="tag">current</span></p>
-        <div class="what">
-          <h3>Restarted on the book</h3>
-          <p>Cleared the earlier plan and started again on Géron Part II, chapters 10 to 19, in the order the book has them. Neural networks and training now, rebuilding in PyTorch what I first wrote by hand.</p>
-        </div>
-      </li>
-      <li class="entry">
-        <p class="when"><time datetime="2026-11-30">30 Nov 2026</time></p>
-        <div class="what">
-          <h3>The autograd engine runs</h3>
-          <p>Reverse-mode differentiation over a scalar computation graph, built from scratch. A small MLP trains on it and the loss falls, which is the only proof that matters.</p>
-        </div>
-      </li>
-      <li class="entry">
-        <p class="when"><time datetime="2026">2026</time></p>
-        <div class="what">
-          <h3>MNIST, in NumPy only</h3>
-          <p>A fully connected network and its training loop with no framework in it. Every gradient computed by hand.</p>
-        </div>
-      </li>
-      <li class="entry">
-        <p class="when"><time datetime="2026-11">Nov 2026</time></p>
-        <div class="what">
-          <h3>Started the plan</h3>
-          <p>Fundamentals in Python first, then deep learning, then LLMs and reinforcement learning. One build per topic, nothing skipped to get to the interesting part.</p>
-        </div>
-      </li>
-    </ol>
-  </section>
-
-  <section class="sec" id="built">
-    <h2 class="sec-head"><span class="num">03</span> Built</h2>
-    <p class="sec-note">Three things so far, and what each one was for.</p>
-
-    <article class="item">
-      <p class="label">NumPy only <span>·</span> 2026</p>
-      <h3>A neural network from scratch</h3>
-      <p>A fully connected network and its training loop written in plain NumPy, no PyTorch or TensorFlow anywhere, to classify handwritten digits from MNIST. The forward pass, the backpropagation and the weight update are all spelled out. The point was to see every gradient instead of trusting a call to <code>backward()</code>.</p>
-      <p class="meta">Python · NumPy · MNIST</p>
-    </article>
-
-    <article class="item">
-      <p class="label">Autograd <span>·</span> Nov 2026</p>
-      <h3>A reverse-mode autograd engine</h3>
-      <p>A scalar value that records the operations applied to it, then walks the graph backwards to compute gradients, built the way Karpathy's micrograd is. A small MLP trains on top of it, which is the only test that counts: if the engine is wrong, the loss doesn't move.</p>
-      <p class="meta">Python · NumPy</p>
-    </article>
-
-    <article class="item">
-      <p class="label">Benchmark <span>·</span> 2026</p>
-      <h3>Three classifiers on Wine</h3>
-      <p>Three classifiers on the UCI Wine dataset, scored on macro F1 across repeated runs with error bars. One train and test split can make any model look good, so the comparison has to survive a few of them.</p>
-      <p class="meta">Python · scikit-learn</p>
-    </article>
-  </section>
-
-  <section class="sec" id="thinking">
-    <h2 class="sec-head"><span class="num">04</span> How I work</h2>
-    <ol class="principles">
-      <li><p><b>Implement it before I import it.</b> A layer I've written is a layer I can debug. The library comes after, and it's quicker to use because I know what it's doing underneath.</p></li>
-      <li><p><b>A chapter ends in code.</b> Reading without building is note-taking. If there's nothing to run at the end of a chapter, the chapter didn't happen.</p></li>
-      <li><p><b>One problem a day, no repeats.</b> LeetCode, picked by pattern rather than at random, so the practice compounds instead of circling what I already know.</p></li>
-      <li><p><b>Compare across runs.</b> A single split can flatter any model. Error bars first, then a conclusion.</p></li>
-    </ol>
-  </section>
-
-  <section class="sec" id="code">
-    <h2 class="sec-head"><span class="num">05</span> Elsewhere</h2>
-    <p class="sec-note">The from-scratch work isn't pushed to GitHub yet. When it is, it goes here.</p>
-    <ul class="repos">
-      <li>
-        <a href="https://github.com/tharunite/DSA">
-          <span class="repo-name">DSA <svg class="arrow" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3.2 8.8 8.8 3.2M4.6 3.2h4.2v4.2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          <span class="repo-desc">LeetCode solutions, mostly Python, a few in JavaScript, with folders for the patterns worth slowing down on: stacks, queues, linked lists, sorting.</span>
-        </a>
-      </li>
-      <li>
-        <a href="https://github.com/tharunite/WebAppDevelopment">
-          <span class="repo-name">WebAppDevelopment <svg class="arrow" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3.2 8.8 8.8 3.2M4.6 3.2h4.2v4.2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          <span class="repo-desc">HTML and JavaScript practice, including a hospital management system built while learning the front end.</span>
-        </a>
-      </li>
-      <li>
-        <a href="https://github.com/tharunite/Blockchain-Development-Portfolio">
-          <span class="repo-name">Blockchain-Development-Portfolio <svg class="arrow" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3.2 8.8 8.8 3.2M4.6 3.2h4.2v4.2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          <span class="repo-desc">Solidity contracts and Python exercises from a blockchain learning track, kept as a record of what I worked through.</span>
-        </a>
-      </li>
-    </ul>
-  </section>
-
-  <footer>
-    <div class="foot-row">
-      <p>Tharun Kumar · 2026</p>
-      <p><a href="https://github.com/tharunite">GitHub</a> <span class="dot">·</span> <a href="https://www.linkedin.com/in/tharunite">LinkedIn</a></p>
-    </div>
-    <p class="colophon">Hand-written HTML and CSS, no framework. Set in Instrument Serif and Inter.</p>
-  </footer>
-
 </main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <div>
+      <p class="foot-name">Tharun Kumar</p>
+      <p class="foot-line">Bengaluru, India · <span id="clock">--:--</span> IST</p>
+    </div>
+    <nav class="foot-links" aria-label="Elsewhere">
+      <a href="https://github.com/tharunite">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/tharunite">LinkedIn ↗</a>
+      <a href="https://tharunite.github.io">tharunite.github.io</a>
+    </nav>
+  </div>
+  <div class="wrap colophon">
+    <p>Hand-written HTML, CSS and JavaScript, no framework. Set in Instrument Serif, Inter and JetBrains Mono. The project list loads from <code>data/projects.json</code>, so adding a project is one entry.</p>
+  </div>
+</footer>
+
+<script src="app.js" defer></script>
 </body>
 </html>

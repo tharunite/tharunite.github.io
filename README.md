@@ -1,49 +1,59 @@
 # tharunite.github.io
 
-A one-page build log. Two files, no framework, no build step:
+The source of https://tharunite.github.io, Tharun Kumar's portfolio.
 
-    index.html
-    styles.css        layout, colours, and the two typefaces embedded as data URIs
+Hand-written HTML, CSS and JavaScript. No framework, no build step, no tracker.
 
-Open `index.html` in a browser to see it.
+## Files
 
-## Publishing on GitHub Pages
+| Path | What it is |
+| --- | --- |
+| `index.html` | The page. Sections: hero, work, method, now, footer. |
+| `styles.css` | All styling. One file, no preprocessor. |
+| `app.js` | Project rendering, filters, reveal on scroll, the loss-surface canvas, the clock. |
+| `data/projects.json` | The only place project content lives. |
+| `fonts/` | Instrument Serif, Inter and JetBrains Mono, latin subsets, self-hosted. |
+| `assets/og.png` | Link preview image. |
 
-1. Create a **public** repo named exactly `tharunite.github.io`.
-2. Put `index.html` and `styles.css` in the root of the repo.
-3. Settings, then Pages. Under "Build and deployment", set Source to **Deploy from a branch**, branch `main`, folder `/ (root)`. Save.
-4. Wait a minute or two. The site is live at `https://tharunite.github.io`.
+## Adding a project
 
-Nothing to install, nothing to run.
+Open `data/projects.json` and add one object to the `projects` array. The card order, the numbering, the filter chips and the hero count all follow from the array, so one entry is all it takes.
 
-## Adding a log entry
+```json
+{
+  "id": "serving-benchmark",
+  "name": "Serving benchmark",
+  "category": "Systems",
+  "what": "One or two sentences on what it is and how it is built.",
+  "result": {
+    "value": "1,240 req/s",
+    "label": "what that number measures",
+    "detail": "One or two sentences with the comparison or the caveat."
+  },
+  "spark": { "unit": "req/s", "labels": ["a", "b"], "values": [1240, 980], "highlight": 0 },
+  "stack": ["Python", "FastAPI"],
+  "repo": "https://github.com/tharunite/serving-benchmark"
+}
+```
 
-The log is the part that keeps the page alive, so it should be the first thing you update.
+Rules of the house:
 
-Open `index.html`, find `<ol class="log">`, and copy one `<li class="entry">` block. Put the copy at the top of the list and change three things: the date, the title and the text.
+- `result.value` is a real measured number copied from that repo's README or run log. Never an estimate.
+- `result.detail` says what it is compared against, including when the comparison is unflattering.
+- `spark` is optional. `values` are the numbers behind a chart in that repo, `highlight` is the index to draw in the accent colour.
+- `category` groups the filter chips. A new category becomes a new chip on its own.
 
-    <li class="entry">
-      <p class="when"><time datetime="2026-12-20">20 Dec 2026</time></p>
-      <div class="what">
-        <h3>What happened, in a few words</h3>
-        <p>One short paragraph. What you did, and why it mattered.</p>
-      </div>
-    </li>
+## Preview locally
 
-Keep the `datetime` attribute as `YYYY-MM-DD`. The first entry in the list also carries `class="entry lead"`, which sets it slightly larger; move that class to the new top entry.
+```bash
+python3 -m http.server 8000
+# then open http://localhost:8000
+```
 
-## Editing other sections
+The project list is fetched at runtime, so open the page over HTTP rather than as a `file://` path.
 
-- `#now`: the card about what you are working on, including the three numbers in `<ul class="stats">`.
-- `#built`: one `<article class="item">` per project. Copy a block to add another.
-- `#thinking`: the numbered principles.
-- `#code`: the GitHub repo list.
-- Colours and type are at the top of `styles.css` under `:root`. The long `@font-face` blocks at the very top are the typefaces themselves, encoded; leave them alone and edit below them.
+## Notes
 
-## Local preview
-
-Open the file directly, or serve it:
-
-    python3 -m http.server 8000
-
-Then visit http://localhost:8000
+- Fonts are self-hosted woff2, latin subsets, all SIL Open Font License.
+- Motion is CSS transitions plus one canvas. Everything respects `prefers-reduced-motion`.
+- No analytics, no cookies, no external requests at runtime.
